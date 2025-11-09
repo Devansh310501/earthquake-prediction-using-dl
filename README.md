@@ -470,3 +470,4 @@ curl "http://localhost:8000/risk/zones?grid_size=0.5&lookback_weeks=12"
 ---
 
 Have a nice read!
+# earthquake-prediction-using-dl
