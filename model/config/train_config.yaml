@@ -1,0 +1,24 @@
+seed: 42
+scaler: "StandardScaler"
+
+cnn_lstm:
+  conv_filters: 32
+  conv_kernel: 3
+  lstm_units: 64
+  dropout: 0.2
+  dense_units: 64
+  batch_size: 64
+  epochs: 30
+  learning_rate: 1e-3
+
+xgboost:
+  n_estimators: 400
+  max_depth: 6
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+
+risk_bins:
+  edges: [0, 3.0, 4.0, 5.0, 10.0]
+  labels: ["Low","Moderate","High","Severe"]
+

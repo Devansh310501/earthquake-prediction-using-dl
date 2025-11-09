@@ -1,0 +1,33 @@
+paths:
+  data_dir: "data"
+  merged: "data/merged.csv"
+  saved_dir: "model/saved"
+
+columns:
+  datetime: "Timestamp"   # if different, detect + fix
+  latitude: "latitude"
+  longitude: "longitude"
+  depth: "depth"
+  magnitude: "mag"  # CSV column is 'mag', not 'magnitude'
+
+
+features:
+  use_columns: ["latitude","longitude","depth"]
+  time:
+    add_weekofyear: true
+    add_month: true
+    cyclical: ["month","weekofyear"]
+  spatial:
+    grid_cell_km: 50
+
+target:
+  name: "magnitude"  # After column mapping, the column is renamed to "magnitude"
+  task: "regression"
+
+split:
+  method: "time"
+  train_end: "2020-12-31"
+  test_start: "2021-01-01"
+  lookback_steps: 12   # weeks
+  forecast_horizon: 1
+
