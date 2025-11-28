@@ -147,12 +147,46 @@ See the detailed setup instructions below.
    npm install
    ```
 
-3. **Run the development server:**
+3. **Install dependencies and run the development server:**
    ```bash
+   npm ci
    npm run dev
    ```
    
    The frontend will be available at `http://localhost:5173`
+
+4. **Run tests:**
+   ```bash
+   npm test
+   ```
+
+### Interactive Earthquake Map Features
+
+The application includes an interactive map that displays real-time earthquake data from the USGS feed:
+
+**Features:**
+- **Real-time Data**: Fetches live earthquake data from USGS GeoJSON feeds
+- **Filtering**: Filter earthquakes by minimum magnitude (0-10)
+- **Feed Selection**: Choose from last hour, day, or week of earthquake data
+- **Visualization Modes**: 
+  - Standard markers with color-coded risk scores
+  - Clustering mode for better performance with many markers
+  - Heatmap mode (coming soon)
+- **Risk Scoring**: Each earthquake is assigned a risk score (0-100) based on magnitude and depth
+- **Interactive Popups**: Click on markers to see detailed information including magnitude, depth, location, and risk score
+
+**Map Controls (Top-Right Panel):**
+- **Min Magnitude**: Filter earthquakes by minimum magnitude (0-10)
+- **Clustering Toggle**: Enable/disable marker clustering
+- **Heatmap Toggle**: Enable/disable heatmap visualization
+- **Feed Selector**: Choose between last hour, day, or week
+
+**⚠️ Map Data Disclaimer:**
+- The map displays historical and recent earthquake data from USGS
+- Data is for informational and educational purposes only
+- This is NOT an early warning system
+- Always consult official sources (USGS, local geological surveys) for emergency planning
+- Map data may have delays and should not be used for real-time decision making
 
 ### Running with Docker Compose
 
